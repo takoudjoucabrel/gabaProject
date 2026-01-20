@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Nos Événements{% endblock %}
+
+{% block content %}
+
+<!-- Section Héro -->
+<div class="relative bg-cover bg-center h-[400px]" style="background-image: url('/media/image5.jpg');">
+  <div class="absolute inset-0 bg-black opacity-50"></div>
+  <div class="relative z-10 flex flex-col items-center justify-center h-full text-white">
+    <img src="/media/logo_gaba.png" class="h-20 mb-4" alt="Logo GABA">
+    <h1 class="text-3xl font-bold mb-4 text-center">PARTICIPEZ À NOS ÉVÉNEMENTS</h1>
+    <a href="#evenements" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded">
+      VOIR LES ÉVÉNEMENTS
+    </a>
+  </div>
+</div>
+
+<!-- Section Événements -->
+<section id="evenements" class="py-12 bg-[#f9f9f9]">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-2xl font-bold text-center text-green-700 mb-8">ÉVÉNEMENTS À VENIR</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      {% for e in evenements %}
+      <div class="bg-white rounded shadow p-4">
+        <img src="{{ e.image.url }}" class="h-48 w-full object-cover rounded mb-4" alt="{{ e.titre }}">
+        <h3 class="text-lg font-semibold text-green-800">{{ e.titre }}</h3>
+        <p class="text-sm text-gray-700 mb-2">{{ e.date|date:"d M Y H:i" }}</p>
+        {% if e.description %}
+          <p class="text-sm text-gray-600 mb-2">{{ e.description|truncatewords:10 }}</p>
+        {% endif %}
+        <a href="{% url 'detail_evenement' e.pk %}" 
+           class="block text-center bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded">
+           VOIR PLUS
+        </a>
+      </div>
+      {% empty %}
+      <p class="col-span-3 text-center text-gray-500">Aucun événement pour le moment.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

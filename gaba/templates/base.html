@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%block title%}GABA{%endblock%}</title>
+    {%load static  %}
+    <!-- <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"> -->
+      <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" 
+    integrity="sha512-pO1eYvZxQy4WYXzCDqMPvW8hFm1HsEi6vR5Ac6yYG0JfJg7K3mE4rjZKqTsvjNj4GZbNTRsV7KdjzjUzW+JzHQ==" 
+    crossorigin="anonymous" 
+    referrerpolicy="no-referrer" 
+  />
+    <link rel="stylesheet" href="{% static '../static/src/dist/output.css'%}">
+</head>
+<body class="flex flex-col min-h-screen h-330">
+
+    <!-- <header class="bg-green-700 text-white h-20 w-full">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center h-9 w-20 ">
+                <img src="/media/logo_gaba.png" alt="Logo GABA" class="h-auto w-full my-auto object-cover">
+                <span class="text-xl font-bold">GABA</span>
+            </div>
+            <nav class="flex items-center justify-center mt-5">
+                <a href="/" class="px-4 hover:underline">Accueil</a>
+                <a href="/formations/" class="px-4 hover:underline">Formations</a>
+                <a href="/evenements/" class="px-4 hover:underline">Événements</a>
+                <a href="/a-propos/" class="px-4 hover:underline">À propos</a>
+                <a href="/accounts/login/" class="px-4 bg-white text-green-700 rounded py-1 hover:bg-gray-100">Connexion</a>
+            </nav>
+        </div>
+    </header>
+     -->
+
+<nav class="bg-green-700 border-gray-200 dark:bg-green-700">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <div class="flex items-center  h-9 w-20">
+      <img src="/media/logo_gaba.png" alt="Logo GABA" class="h-auto w-full   object-cover">
+      <span class="text-2xl font-bold text-orange-600">GABA</span>
+    </div>
+    <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+      <a href="{% url 'login'%}" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">connexion</a>
+      <button data-collapse-toggle="navbar-cta" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-orange-600 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-orange-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-cta" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+        </svg>
+      </button>
+    </div>
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-cta">
+      <ul class="flex flex-col font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-white md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-green-700 dark:bg-green-700 md:dark:bg-green-700 dark:border-green-700">
+        <li>
+          <a href="{% url 'accueil'%}" class="block py-2 px-3 md:p-0 text-orange-700 hover:text-orange-400">Home</a>
+        </li>
+        <li>
+          <a href="{% url 'liste_formations'%}" class="block py-2 px-3 md:p-0 text-orange-700 hover:text-orange-400">formations</a>
+        </li>
+        <li>
+          <a href="{% url 'liste_evenements'%}" class="block py-2 px-3 md:p-0 text-orange-700 hover:text-orange-400">Evenements</a>
+        </li>
+        <li>
+          <a href="{% url 'about'%}" class="block py-2 px-3 md:p-0 text-orange-700 hover:text-orange-400">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+<!-- 
+    <footer class="bg-orange-700 text-white text-center relative py-4 mt-12">
+        <p>Des questions ? Contactez-nous</p>
+    </footer> -->
+    <!-- Footer -->
+<footer class="bg-orange-500 text-white py-10 mt-12">
+      <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Logo et présentation -->
+        <div>
+          <img src="/media/logo_gaba.png" alt="Logo GABA" class="h-14 mb-4">
+          <p class="text-sm">
+            GABA est une plateforme dédiée à l'éducation, à la formation et aux événements.
+            Rejoignez-nous pour apprendre d'avantage sur l'elevage et nos cultures. Partager et grandir ensemble.
+          </p>
+        </div>
+
+        <!-- Informations de contact -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Contact</h4>
+          <p>Email : <a href="mailto:contact@gaba.com" class="hover:underline">contact@gaba.com</a></p>
+          <p>Téléphone : <a href="tel:+22900000000" class="hover:underline">+237 00 00 00 00</a></p>
+          <p>Adresse : Cameroun, Douala</p>
+        </div>
+
+        <!-- Réseaux sociaux -->
+        <div class="flex space-x-4">
+          <h4 class="text-lg font-semibold mb-4">Suivez-nous</h4>
+        <a href="https://facebook.com/GABA" target="_blank" class="hover:text-gray-200" aria-label="Facebook">
+          <i class="fab fa-facebook-f text-2xl"></i>
+        </a>
+        <a href="https://twitter.com/GABA" target="_blank" class="hover:text-gray-200" aria-label="Twitter">
+          <i class="fab fa-twitter text-2xl"></i>
+        </a>
+        <a href="https://instagram.com/GABA" target="_blank" class="hover:text-gray-200" aria-label="Instagram">
+          <i class="fab fa-instagram text-2xl"></i>
+        </a>
+        <a href="https://linkedin.com/company/GABA" target="_blank" class="hover:text-gray-200" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in text-2xl"></i>
+        </a>
+      </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="mt-8 border-t border-white/30 pt-4 text-center text-sm">
+        &copy; {{ now|date:"Y" }} GABA. Tous droits réservés.
+      </div>
+    </footer>
+
+<!-- Font Awesome pour les icônes -->
+<script src="https://kit.fontawesome.com/your_fontawesome_kit.js" crossorigin="anonymous"></script>
+
+</body>
+</html>

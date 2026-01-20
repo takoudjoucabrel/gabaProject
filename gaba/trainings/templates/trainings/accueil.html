@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="main bg-[url('/../../../media/accueil.png')] bg-cover not-repeat w-full text-white h-120">
+    <h2 class="text-3xl text-center font-semibold mb-8">Bienvenue sur GABA</h2>
+
+<!-- Bloc Formations -->
+<h3 class="text-2xl text-center font-semibold mb-6 text-green-700 border-b-2 border-orange-500 inline-block pb-1">
+    Nos Formations
+</h3>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for f in formations %}
+    <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden border border-gray-200">
+        <!-- Image -->
+        <img src="{{ f.image.url }}" alt="{{ f.titre }}" 
+             class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300">
+
+        <!-- Contenu -->
+        <div class="p-5">
+            <h4 class="text-lg font-bold text-green-800 mb-2 line-clamp-1">
+                {{ f.titre }}
+            </h4>
+            <p class="text-sm text-gray-500 mb-4">
+                {{ f.description|truncatechars:100 }}
+            </p>
+            <a href="{% url 'formation_detail' f.id %}" 
+               class="inline-block bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors duration-300">
+                Voir plus
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+<!-- Bloc Événements -->
+<h3 class="text-2xl text-center font-semibold mt-10 mb-6 text-green-700 border-b-2 border-orange-500 inline-block pb-1">
+    Nos Événements
+</h3>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for e in evenements %}
+    <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden border border-gray-200">
+        <!-- Image -->
+        <img src="{{ e.image.url }}" alt="{{ e.titre }}" 
+             class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300">
+
+        <!-- Contenu -->
+        <div class="p-5">
+            <h4 class="text-lg font-bold text-green-800 mb-2 line-clamp-1">
+                {{ e.titre }}
+            </h4>
+            <p class="text-sm text-gray-500 mb-4 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2v-7H3v7a2 2 0 002 2z" />
+                </svg>
+                {{ e.date }}
+            </p>
+            <a href="{% url 'detail_evenement' e.pk %}" 
+               class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors duration-300">
+                Voir plus
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+{% endblock %}

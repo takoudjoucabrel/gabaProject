@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ formation.titre }}{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-4">
+    <h1 class="text-3xl font-bold text-green-700 mb-4">{{ formation.titre }}</h1>
+    <img src="{{ formation.image.url }}" class="w-full h-64 object-cover rounded mb-4" alt="{{ formation.titre }}">
+    <p class="text-lg text-gray-800 mb-4">{{ formation.description }}</p>
+    <p class="text-xl font-semibold text-black mb-6">Prix : {{ formation.prix }} FCFA</p>
+    <a href="/paiements/acheter/{{ formation.id }}/" class="inline-block bg-green-700 text-white font-bold py-2 px-6 rounded hover:bg-green-800">
+        Acheter / Suivre cette formation
+    </a>
+</div>
+{% endblock %}

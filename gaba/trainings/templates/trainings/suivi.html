@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto p-6 bg-white shadow-md rounded">
+    <h1 class="text-2xl font-bold mb-4">{{ formation.titre }}</h1>
+    <p class="text-gray-600 mb-8">{{ formation.description }}</p>
+
+    {% for module in formation.modules.all %}
+        <div class="mb-6">
+            <h2 class="text-xl font-semibold text-green-600 mb-2">{{ module.titre }}</h2>
+            <ul class="space-y-2">
+                {% for chapitre in module.chapitres.all %}
+                    <li class="border p-4 rounded hover:bg-gray-50">
+                        <h3 class="font-medium">{{ chapitre.titre }}</h3>
+                        
+                        {% if chapitre.video %}
+                            <video controls class="mt-2 w-full">
+                                <source src="{{ chapitre.video.url }}" type="video/mp4">
+                                Votre navigateur ne supporte pas la vidéo.
+                            </video>
+                        {% endif %}
+                        
+                        {% if chapitre.texte %}
+                            <div class="mt-2 text-gray-700">
+                                {{ chapitre.texte }}
+                            </div>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
